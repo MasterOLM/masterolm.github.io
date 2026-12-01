@@ -250,14 +250,68 @@
             </span>
           </li>
           <li>
-            <span class="i18n-ru" lang="ru">Абонентское обслуживание — <a href="support.html">пакет часов на месяц, по согласованию</a></span>
-            <span class="i18n-en" lang="en">Retainer support — <a href="support.html">monthly hour package, by agreement</a></span>
+            <span class="i18n-ru" lang="ru">Абонентское обслуживание — пакет часов на месяц, по согласованию</span>
+            <span class="i18n-en" lang="en">Retainer support — monthly hour package, by agreement</span>
             <span class="val">
               <span class="i18n-ru" lang="ru">скидка до −25 % к 5 000 ₽/час</span>
               <span class="i18n-en" lang="en">up to 25% off ₽5,000 per hour</span>
+              <button type="button" class="price-hint" data-price-pop aria-controls="price-pop-partner" aria-expanded="false" aria-label="Таблица пакетов часов со скидкой" title="Пакеты часов со скидкой">₽</button>
             </span>
           </li>
         </ul>
+
+        <div class="price-pop" id="price-pop-partner" hidden>
+          <table>
+            <caption>
+              <span class="i18n-ru" lang="ru">Пакеты часов поддержки клиента: цена часа в зависимости от объёма</span>
+              <span class="i18n-en" lang="en">Client support hour packages: hourly rate by volume</span>
+            </caption>
+            <thead>
+              <tr>
+                <th><span class="i18n-ru" lang="ru">Пакет</span><span class="i18n-en" lang="en">Package</span></th>
+                <th><span class="i18n-ru" lang="ru">Ставка часа</span><span class="i18n-en" lang="en">Hourly rate</span></th>
+                <th><span class="i18n-ru" lang="ru">В месяц</span><span class="i18n-en" lang="en">Per month</span></th>
+                <th><span class="i18n-ru" lang="ru">Скидка</span><span class="i18n-en" lang="en">Discount</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="i18n-ru" lang="ru">Разовая поддержка, без пакета</span><span class="i18n-en" lang="en">One-off support, no package</span></td>
+                <td>5 000 ₽</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td><span class="i18n-ru" lang="ru">5 часов в месяц</span><span class="i18n-en" lang="en">5 hours a month</span></td>
+                <td>4 500 ₽</td>
+                <td>22 500 ₽</td>
+                <td>−10 %</td>
+              </tr>
+              <tr>
+                <td><span class="i18n-ru" lang="ru">10 часов в месяц</span><span class="i18n-en" lang="en">10 hours a month</span></td>
+                <td>4 250 ₽</td>
+                <td>42 500 ₽</td>
+                <td>−15 %</td>
+              </tr>
+              <tr>
+                <td><span class="i18n-ru" lang="ru">20 часов в месяц</span><span class="i18n-en" lang="en">20 hours a month</span></td>
+                <td>4 000 ₽</td>
+                <td>80 000 ₽</td>
+                <td>−20 %</td>
+              </tr>
+              <tr>
+                <td><span class="i18n-ru" lang="ru">от 40 часов в месяц (квартал, год)</span><span class="i18n-en" lang="en">40+ hours a month (quarter, year)</span></td>
+                <td><span class="i18n-ru" lang="ru">от 3 750 ₽</span><span class="i18n-en" lang="en">from ₽3,750</span></td>
+                <td><span class="i18n-ru" lang="ru">по согласованию</span><span class="i18n-en" lang="en">by agreement</span></td>
+                <td><span class="i18n-ru" lang="ru">до −25 %</span><span class="i18n-en" lang="en">up to −25%</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="price-pop-note">
+            <span class="i18n-ru" lang="ru">Ставки для клиента те же, партнёрская скидка на часы не действует. Объём и срок — по согласованию. Подробнее — <a href="support.html">страница «Поддержка»</a>.</span>
+            <span class="i18n-en" lang="en">Client rates are the same; the partner discount does not apply to hours. Scope and term are agreed individually. Details on the <a href="support.html">Support page</a>.</span>
+          </p>
+        </div>
 
         <p class="note-line">
           <span class="i18n-ru" lang="ru">Партнёрская скидка не суммируется с акциями. Продление — по цене продления (−20 %) со скидкой партнёра, то есть дешевле первого года.</span>
@@ -393,6 +447,7 @@
   </div>
 
   <script src="assets/main.js" defer></script>
+  <script src="assets/support-popover.js" defer></script>
   <script src="assets/analytics.js" defer></script>
 </body>
 </html>

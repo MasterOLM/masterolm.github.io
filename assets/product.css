@@ -501,3 +501,100 @@
 }
 
 .rows .val { color: var(--accent-on-soft); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* Пакеты часов: кнопка-иконка рубля и выпадающая таблица скидок */
+.price-hint {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  margin-left: 8px;
+  padding: 0;
+  border: 1px solid var(--accent-line);
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-on-soft);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  vertical-align: middle;
+  transition: background .15s ease, border-color .15s ease;
+}
+
+.price-hint:hover,
+.price-hint[aria-expanded="true"] {
+  background: var(--accent-soft-strong);
+  border-color: var(--accent-line-strong);
+}
+
+.price-pop {
+  margin-top: 10px;
+  padding: 14px 16px;
+  border: 1px solid var(--accent-line);
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .35);
+  animation: price-pop-in .16s ease-out;
+}
+
+.price-pop[hidden] { display: none; }
+
+@keyframes price-pop-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+
+.price-pop table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.price-pop caption {
+  caption-side: top;
+  padding: 0 0 10px;
+  text-align: left;
+  color: var(--heading-soft);
+  font-weight: 600;
+  font-size: 13.5px;
+}
+
+.price-pop th,
+.price-pop td {
+  padding: 7px 10px;
+  text-align: left;
+  border-top: 1px solid var(--line);
+}
+
+.price-pop thead th {
+  border-top: 0;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 11.5px;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+.price-pop th:not(:first-child),
+.price-pop td:not(:first-child) {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.price-pop td:last-child { color: var(--accent-on-soft); }
+
+.price-pop-note {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+@media (max-width: 560px) {
+  .price-pop { padding: 12px; }
+  .price-pop th,
+  .price-pop td { padding: 6px; font-size: 13px; }
+}
