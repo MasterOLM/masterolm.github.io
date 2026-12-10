@@ -483,41 +483,6 @@ h1 {
   .hero-photo img { max-width: none; }
 }
 
-.stats {
-  list-style: none;
-  margin: 0 0 28px;
-  padding: 0;
-  display: grid;
-  gap: 12px;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-}
-
-.stats li {
-  padding: 18px 20px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--card);
-}
-
-.stat-value {
-  display: block;
-  color: var(--accent);
-  font-family: var(--display);
-  font-size: 28px;
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.01em;
-  font-variant-numeric: tabular-nums;
-}
-
-.stat-label {
-  display: block;
-  margin-top: 6px;
-  color: var(--muted);
-  font-size: 13.5px;
-  line-height: 1.45;
-}
-
 .point p {
   margin: 6px 0 0;
   color: var(--text-soft);
@@ -1041,18 +1006,6 @@ html[lang="en"] .i18n-ru { display: none; }
   }
 
   .home section { margin-bottom: 0; }
-
-  .home .stats {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 14px;
-    margin: 0;
-  }
-
-  .home .stats li { padding: 17px 16px; }
-
-  .home .stat-value { font-size: 30px; }
-
-  .home .stat-label { margin-top: 8px; font-size: 13px; line-height: 1.4; hyphens: auto; overflow-wrap: break-word; }
 
   .home .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
