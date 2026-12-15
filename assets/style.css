@@ -1193,6 +1193,10 @@ footer a.foot-link[aria-current="page"] {
 }
 
 @media (max-width: 640px) {
-  .holiday-card { margin-bottom: 20px; padding: 16px 18px; }
+  .holiday-card { padding: 16px 18px; }
   .holiday-note { font-size: 12.5px; }
+}
+
+@media (min-width: 880px) {
+  .home .holiday-card { margin-bottom: 24px; }
 }
