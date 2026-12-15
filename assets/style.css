@@ -1129,68 +1129,70 @@ footer a.foot-link[aria-current="page"] {
   }
 }
 
-/* Гирлянда и новогоднее уведомление на главной */
-.garland {
-  --garland-glow: rgba(242, 190, 126, 0.7);
-  margin: -16px 0 2px;
-  color: var(--accent-line-strong);
+/* Новогодний блок на главной: тёмная карточка со снежинками (одинакова в обеих темах) */
+.holiday-card {
+  --snowflake: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%3E%3Cg%20transform%3D'translate(12%2012)'%20fill%3D'none'%20stroke%3D'%23fff'%20stroke-width%3D'1.4'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M0-9V9M0-9L-2.6-6.4M0-9L2.6-6.4M0%209L-2.6%206.4M0%209L2.6%206.4'%2F%3E%3Cpath%20d%3D'M0-9V9M0-9L-2.6-6.4M0-9L2.6-6.4M0%209L-2.6%206.4M0%209L2.6%206.4'%20transform%3D'rotate(60)'%2F%3E%3Cpath%20d%3D'M0-9V9M0-9L-2.6-6.4M0-9L2.6-6.4M0%209L-2.6%206.4M0%209L2.6%206.4'%20transform%3D'rotate(120)'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  position: relative;
+  overflow: hidden;
+  margin: 0 0 28px;
+  padding: 18px 26px;
+  border-radius: var(--radius);
+  background: var(--hero-bg);
+  border: 1px solid rgba(214, 231, 247, 0.16);
+  color: var(--hero-text);
 }
 
-html[data-theme="light"] .garland {
-  --garland-glow: rgba(201, 128, 58, 0.42);
+.holiday-card .snow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
 }
 
-.garland svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
+.holiday-card .flake {
+  position: absolute;
+  top: -18px;
+  width: var(--s, 12px);
+  height: var(--s, 12px);
+  background-image: var(--snowflake);
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+  opacity: 0;
+  animation-name: snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
 }
 
-.garland-wire {
-  stroke: currentColor;
-  stroke-width: 1.2;
-  stroke-linecap: round;
-  opacity: 0.55;
-}
-
-.garland .lamp {
-  filter: drop-shadow(0 0 5px var(--garland-glow));
-  animation: garland-twinkle 4.4s ease-in-out infinite;
-}
-
-.garland .g1 { fill: #f2bd7e; }
-.garland .g2 { fill: #f6dfb4; }
-.garland .g3 { fill: #e8947c; }
-.garland .g4 { fill: #97cfae; }
-
-html[data-theme="light"] .garland .g1 { fill: #c9803a; }
-html[data-theme="light"] .garland .g2 { fill: #b08a45; }
-html[data-theme="light"] .garland .g3 { fill: #c25f45; }
-html[data-theme="light"] .garland .g4 { fill: #4a9570; }
-
-@keyframes garland-twinkle {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.45; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .garland .lamp { animation: none; }
+@keyframes snow-fall {
+  0% { top: -18px; opacity: 0; transform: translateX(0) rotate(0deg); }
+  12% { opacity: .62; }
+  85% { opacity: .45; }
+  100% { top: 100%; opacity: 0; transform: translateX(var(--drift, 10px)) rotate(200deg); }
 }
 
 .holiday-note {
-  margin: 0 0 20px;
+  position: relative;
+  z-index: 1;
+  margin: 0;
   text-align: center;
-  color: var(--muted);
-  font-size: 13px;
+  color: var(--hero-text);
+  font-size: 13.5px;
   line-height: 1.55;
 }
 
-.holiday-note .hl {
-  color: var(--accent-on-soft);
+.holiday-note .hl { color: var(--hero-accent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .holiday-card .flake {
+    top: var(--t, 40%);
+    opacity: .45;
+    animation: none;
+    transform: none;
+  }
 }
 
 @media (max-width: 640px) {
-  .garland { margin-top: -8px; }
-  .holiday-note { margin-bottom: 16px; font-size: 12.5px; }
+  .holiday-card { margin-bottom: 20px; padding: 16px 18px; }
+  .holiday-note { font-size: 12.5px; }
 }
