@@ -855,6 +855,49 @@ h3 { font-family: var(--body); font-weight: 600; }
 
 .product .more { margin: 8px 0 0; color: var(--link); font-size: 13.5px; font-family: var(--display); letter-spacing: 0.04em; }
 
+/* Четыре варианта настроек обмена — строка карточек внутри визитки продукта */
+.product .variants {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 13px 0 0;
+}
+
+.product .variants > div {
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-tint);
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.product:hover .variants > div {
+  border-color: var(--line-strong);
+  background: var(--surface-tint-strong);
+}
+
+.product .variants .name {
+  display: block;
+  color: var(--accent);
+  font-family: var(--display);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.product .variants .desc {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+@media (max-width: 879px) {
+  .product .variants { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 .product .arrow {
   margin-left: auto;
   color: var(--accent);
