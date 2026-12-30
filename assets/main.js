@@ -588,8 +588,6 @@
 
   function initSnow() {
     if (document.querySelector('.snow-fall')) return;
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) return;
     var count = window.innerWidth < 640 ? 16 : 28;
     var layer = document.createElement('div');
     layer.className = 'snow-fall';

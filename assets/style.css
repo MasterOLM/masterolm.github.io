@@ -1258,7 +1258,6 @@ footer a.foot-link[aria-current="page"] {
     animation: none;
     transform: none;
   }
-  .snow-fall { display: none; }
 }
 
 @media (max-width: 640px) {
