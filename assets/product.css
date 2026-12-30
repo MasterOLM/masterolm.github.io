@@ -374,7 +374,7 @@
   border: 1px solid var(--line);
   border-radius: 14px;
   background: var(--card);
-  color: var(--text);
+  color: var(--accent);
   font-weight: 700;
   cursor: pointer;
   list-style: none;
@@ -393,7 +393,7 @@
   transition: transform .15s ease;
 }
 .versions-acc[open] > summary::after { transform: rotate(-135deg); }
-.versions-acc > summary:hover { border-color: var(--accent-line-strong); background: var(--accent-soft); }
+.versions-acc > summary:hover { color: var(--accent-hover); border-color: var(--accent-line-strong); background: var(--accent-soft); }
 .versions-acc[open] > summary { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
 .versions-acc .specs { margin-top: 14px; }
 
