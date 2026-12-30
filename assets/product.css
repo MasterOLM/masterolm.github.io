@@ -363,6 +363,40 @@
 
 .spec li + li { margin-top: 4px; }
 
+/* История версий: сворачиваемый блок */
+.versions-acc { margin: 0; }
+.versions-acc > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--text);
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+  transition: background .15s ease, border-color .15s ease;
+}
+.versions-acc > summary::-webkit-details-marker { display: none; }
+.versions-acc > summary::marker { content: ""; }
+.versions-acc > summary::after {
+  content: "";
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform .15s ease;
+}
+.versions-acc[open] > summary::after { transform: rotate(-135deg); }
+.versions-acc > summary:hover { border-color: var(--accent-line-strong); background: var(--accent-soft); }
+.versions-acc[open] > summary { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.versions-acc .specs { margin-top: 14px; }
+
 .videos {
   display: grid;  gap: 12px;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
