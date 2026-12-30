@@ -586,6 +586,35 @@
 
   initToTop();
 
+  function initSnow() {
+    if (document.querySelector('.snow-fall')) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) return;
+    var count = window.innerWidth < 640 ? 16 : 28;
+    var layer = document.createElement('div');
+    layer.className = 'snow-fall';
+    layer.setAttribute('aria-hidden', 'true');
+    var seed = 20261230;
+    var rnd = function () {
+      seed = (seed * 1664525 + 1013904223) % 4294967296;
+      return seed / 4294967296;
+    };
+    for (var i = 0; i < count; i++) {
+      var flake = document.createElement('span');
+      flake.className = 'flake';
+      var duration = 13 + rnd() * 12;
+      flake.style.left = (((i + 0.2 + rnd() * 0.6) / count) * 100).toFixed(2) + '%';
+      flake.style.setProperty('--s', 8 + Math.round(rnd() * 7) + 'px');
+      flake.style.setProperty('--drift', Math.round((rnd() * 2 - 1) * 26) + 'px');
+      flake.style.animationDuration = duration.toFixed(1) + 's';
+      flake.style.animationDelay = (-rnd() * duration).toFixed(1) + 's';
+      layer.appendChild(flake);
+    }
+    document.body.appendChild(layer);
+  }
+
+  initSnow();
+
   var year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
 

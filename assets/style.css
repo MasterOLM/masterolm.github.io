@@ -65,6 +65,9 @@
   --link-line: rgba(232, 183, 130, 0.35);
   --link-line-hover: rgba(232, 183, 130, 0.8);
   --glow: rgba(90, 140, 200, 0.16);
+  --snow-white: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%3E%3Cg%20transform%3D'translate(12%2012)'%20fill%3D'none'%20stroke%3D'%23fff'%20stroke-width%3D'1.4'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M0-9V9M0-9L-2.6-6.4M0-9L2.6-6.4M0%209L-2.6%206.4M0%209L2.6%206.4'%2F%3E%3Cpath%20d%3D'M0-9V9M0-9L-2.6-6.4M0-9L2.6-6.4M0%209L-2.6%206.4M0%209L2.6%206.4'%20transform%3D'rotate(60)'%2F%3E%3Cpath%20d%3D'M0-9V9M0-9L-2.6-6.4M0-9L2.6-6.4M0%209L-2.6%206.4M0%209L2.6%206.4'%20transform%3D'rotate(120)'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --snowflake: var(--snow-white);
+  --snow-opacity: .55;
   --selection: rgba(224, 161, 99, 0.3);
   --screenshot-bg: #0f1e2e;
   --code-bg: rgba(196, 214, 235, 0.1);
@@ -122,6 +125,8 @@ html[data-theme="light"] {
   --link-line: rgba(140, 79, 32, 0.3);
   --link-line-hover: rgba(140, 79, 32, 0.7);
   --glow: rgba(23, 57, 90, 0.1);
+  --snowflake: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%3E%3Cg%20transform%3D'translate(12%2012)'%20fill%3D'none'%20stroke%3D'%235c7c9e'%20stroke-width%3D'1.4'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M0-9V9M0-9L-2.6-6.4M0-9L2.6-6.4M0%209L-2.6%206.4M0%209L2.6%206.4'%2F%3E%3Cpath%20d%3D'M0-9V9M0-9L-2.6-6.4M0-9L2.6-6.4M0%209L-2.6%206.4M0%209L2.6%206.4'%20transform%3D'rotate(60)'%2F%3E%3Cpath%20d%3D'M0-9V9M0-9L-2.6-6.4M0-9L2.6-6.4M0%209L-2.6%206.4M0%209L2.6%206.4'%20transform%3D'rotate(120)'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --snow-opacity: .5;
   --selection: rgba(168, 99, 44, 0.18);
   --screenshot-bg: #eef1f5;
   --code-bg: rgba(18, 30, 44, 0.06);
@@ -1172,9 +1177,9 @@ footer a.foot-link[aria-current="page"] {
   }
 }
 
-/* Новогодний блок на главной: тёмная карточка со снежинками (одинакова в обеих темах) */
+/* Верхний баннер на главной: тёмная карточка со снежинками (одинакова в обеих темах) */
 .holiday-card {
-  --snowflake: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%3E%3Cg%20transform%3D'translate(12%2012)'%20fill%3D'none'%20stroke%3D'%23fff'%20stroke-width%3D'1.4'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M0-9V9M0-9L-2.6-6.4M0-9L2.6-6.4M0%209L-2.6%206.4M0%209L2.6%206.4'%2F%3E%3Cpath%20d%3D'M0-9V9M0-9L-2.6-6.4M0-9L2.6-6.4M0%209L-2.6%206.4M0%209L2.6%206.4'%20transform%3D'rotate(60)'%2F%3E%3Cpath%20d%3D'M0-9V9M0-9L-2.6-6.4M0-9L2.6-6.4M0%209L-2.6%206.4M0%209L2.6%206.4'%20transform%3D'rotate(120)'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --snowflake: var(--snow-white);
   position: relative;
   overflow: hidden;
   margin: 0 0 28px;
@@ -1192,7 +1197,17 @@ footer a.foot-link[aria-current="page"] {
   pointer-events: none;
 }
 
-.holiday-card .flake {
+/* Снежинки общего фона: слой .snow-fall создаёт assets/main.js на каждой странице */
+.snow-fall {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.holiday-card .flake,
+.snow-fall .flake {
   position: absolute;
   top: -18px;
   width: var(--s, 12px);
@@ -1202,16 +1217,26 @@ footer a.foot-link[aria-current="page"] {
   background-size: contain;
   background-repeat: no-repeat;
   opacity: 0;
-  animation-name: snow-fall;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
 }
+
+.holiday-card .flake { animation-name: snow-fall; }
+
+.snow-fall .flake { animation-name: snow-fall-bg; }
 
 @keyframes snow-fall {
   0% { top: -18px; opacity: 0; transform: translateX(0) rotate(0deg); }
   12% { opacity: .62; }
   85% { opacity: .45; }
   100% { top: 100%; opacity: 0; transform: translateX(var(--drift, 10px)) rotate(200deg); }
+}
+
+@keyframes snow-fall-bg {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(0deg); }
+  10% { opacity: var(--snow-opacity, .55); }
+  85% { opacity: calc(var(--snow-opacity, .55) * 0.75); }
+  100% { opacity: 0; transform: translate3d(var(--drift, 10px), 110vh, 0) rotate(200deg); }
 }
 
 .holiday-note {
@@ -1233,6 +1258,7 @@ footer a.foot-link[aria-current="page"] {
     animation: none;
     transform: none;
   }
+  .snow-fall { display: none; }
 }
 
 @media (max-width: 640px) {
